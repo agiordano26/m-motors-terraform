@@ -1,0 +1,32 @@
+# Dossier téléchargé par terraform init
+.terraform/
+
+# État Terraform, jamais sur Git
+*.tfstate
+*.tfstate.*
+
+# Variables locales, peuvent contenir des secrets
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Plans Terraform
+*.tfplan
+plan.out
+
+# Fichiers de crash et surcharges locales
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Configuration locale Terraform
+.terraformrc
+terraform.rc
+
+# Secrets locaux
+.env
+*.pem
+*.key
