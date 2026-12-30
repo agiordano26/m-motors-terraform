@@ -7,7 +7,7 @@ variable "aws_region" {
 
 # Project name configuration
 variable "project_name" {
-  description = "M-Motors project"
+  description = "Name of the M-Motors project"
   type        = string
   default     = "m-motors"
 }
