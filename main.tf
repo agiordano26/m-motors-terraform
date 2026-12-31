@@ -9,4 +9,14 @@ module "s3" {
   aws_account_id = data.aws_caller_identity.current.account_id
 }
 
+# Network module
+module "network" {
+  source = "./modules/network"
+
+  project_name       = var.project_name
+  vpc_cidr           = var.vpc_cidr
+  availability_zones = var.availability_zones
+  enable_nat_gateway = var.enable_nat_gateway
+}
+
 
