@@ -31,3 +31,10 @@ variable "enable_nat_gateway" {
   type        = bool
   default     = true
 }
+
+# Backend application port exposed by ECS tasks
+variable "app_port" {
+  description = "Backend application port exposed by ECS tasks"
+  type        = number
+  default     = 8080
+}

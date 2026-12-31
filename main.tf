@@ -19,4 +19,12 @@ module "network" {
   enable_nat_gateway = var.enable_nat_gateway
 }
 
+# Security groups for ALB, ECS and RDS
+module "security_groups" {
+  source = "./modules/security_groups"
+
+  project_name = var.project_name
+  vpc_id       = module.network.vpc_id
+  app_port     = var.app_port
+}
 
