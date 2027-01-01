@@ -28,3 +28,14 @@ module "security_groups" {
   app_port     = var.app_port
 }
 
+# RDS PostgreSQL database in private data subnets
+module "rds" {
+  source = "./modules/rds"
+
+  project_name            = var.project_name
+  private_data_subnet_ids = module.network.private_data_subnet_ids
+  rds_security_group_id   = module.security_groups.rds_security_group_id
+  db_name                 = var.db_name
+  db_username             = var.db_username
+}
+

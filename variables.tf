@@ -38,3 +38,17 @@ variable "app_port" {
   type        = number
   default     = 8080
 }
+
+# PostgreSQL database name
+variable "db_name" {
+  description = "Name of the PostgreSQL database"
+  type        = string
+  default     = "m_motors"
+}
+
+# PostgreSQL master username
+variable "db_username" {
+  description = "Master username for the PostgreSQL database"
+  type        = string
+  default     = "m_motors_admin"
+}
