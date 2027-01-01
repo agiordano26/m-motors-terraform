@@ -43,3 +43,27 @@ output "alb_target_group_arn" {
   description = "ARN of the backend target group"
   value       = module.alb.target_group_arn
 }
+
+# ECS cluster name used by deployment pipeline
+output "ecs_cluster_name" {
+  description = "Name of the ECS cluster"
+  value       = module.ecs.cluster_name
+}
+
+# CloudWatch log group name for backend containers
+output "ecs_log_group_name" {
+  description = "Name of the backend CloudWatch log group"
+  value       = module.ecs.log_group_name
+}
+
+# ECS service name used by deployment pipeline
+output "ecs_service_name" {
+  description = "Name of the ECS service"
+  value       = module.ecs.service_name
+}
+
+# CloudFront domain name exposing the frontend
+output "cloudfront_domain_name" {
+  description = "Domain name of the CloudFront distribution"
+  value       = module.cloudfront.domain_name
+}

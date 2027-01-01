@@ -14,5 +14,4 @@ variable "vpc_id" {
 variable "app_port" {
   description = "Backend application port exposed by ECS tasks"
   type        = number
-  default     = 8080
 }

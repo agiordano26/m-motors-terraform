@@ -1,19 +1,20 @@
-# Subnet CIDR blocks
+# Subnet CIDR blocks derived from the VPC CIDR
+# Tens digit identifies the tier, units digit identifies the AZ
 locals {
-  public_subnet_cidrs = zipmap(var.availability_zones, [
-    "172.16.1.0/27",
-    "172.16.1.32/27",
-  ])
+  public_subnet_cidrs = {
+    for i, az in var.availability_zones :
+    az => cidrsubnet(var.vpc_cidr, 8, i + 1)
+  }
 
-  private_app_subnet_cidrs = zipmap(var.availability_zones, [
-    "172.16.1.64/27",
-    "172.16.1.96/27",
-  ])
+  private_app_subnet_cidrs = {
+    for i, az in var.availability_zones :
+    az => cidrsubnet(var.vpc_cidr, 8, i + 11)
+  }
 
-  private_data_subnet_cidrs = zipmap(var.availability_zones, [
-    "172.16.1.128/27",
-    "172.16.1.160/27",
-  ])
+  private_data_subnet_cidrs = {
+    for i, az in var.availability_zones :
+    az => cidrsubnet(var.vpc_cidr, 8, i + 21)
+  }
 }
 
 # VPC hosting the load balancer, ECS tasks and RDS database

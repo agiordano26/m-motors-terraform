@@ -17,6 +17,7 @@ resource "aws_db_instance" "main" {
   instance_class = var.instance_class
 
   allocated_storage = var.allocated_storage
+  max_allocated_storage = 100
   storage_type      = "gp3"
   storage_encrypted = true
 
@@ -32,7 +33,7 @@ resource "aws_db_instance" "main" {
 
   backup_retention_period    = var.backup_retention_period
   backup_window              = "03:00-04:00"
-  maintenance_window         = "Mon:04:00-Mon:05:00"
+  maintenance_window         = "sun:04:00-sun:05:00"
   auto_minor_version_upgrade = true
   copy_tags_to_snapshot      = true
 
@@ -42,7 +43,7 @@ resource "aws_db_instance" "main" {
   performance_insights_enabled = false
 
   # Cost control: deletion protection is disabled so the TP infrastructure can be destroyed
-  deletion_protection = true
+  deletion_protection = false
   # Cost control: final snapshot is skipped when destroying the TP infrastructure
   skip_final_snapshot = true
 

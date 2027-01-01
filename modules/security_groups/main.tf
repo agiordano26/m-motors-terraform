@@ -31,10 +31,10 @@ resource "aws_security_group" "rds" {
   }
 }
 
-# Allow HTTP traffic to the ALB for HTTPS redirection
+# Allow HTTP traffic to the ALB
 resource "aws_vpc_security_group_ingress_rule" "alb_http" {
   security_group_id = aws_security_group.alb.id
-  description       = "Allow HTTP traffic for HTTPS redirection"
+  description       = "Allow HTTP traffic from the Internet"
   cidr_ipv4         = "0.0.0.0/0"
   from_port         = 80
   ip_protocol       = "tcp"
@@ -42,20 +42,6 @@ resource "aws_vpc_security_group_ingress_rule" "alb_http" {
 
   tags = {
     Name = "${var.project_name}-alb-http"
-  }
-}
-
-# Allow HTTPS traffic to the ALB
-resource "aws_vpc_security_group_ingress_rule" "alb_https" {
-  security_group_id = aws_security_group.alb.id
-  description       = "Allow HTTPS traffic from the Internet"
-  cidr_ipv4         = "0.0.0.0/0"
-  from_port         = 443
-  ip_protocol       = "tcp"
-  to_port           = 443
-
-  tags = {
-    Name = "${var.project_name}-alb-https"
   }
 }
 

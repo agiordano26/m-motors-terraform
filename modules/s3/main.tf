@@ -2,12 +2,18 @@
 resource "aws_s3_bucket" "front" {
   # Append the AWS account ID to ensure the bucket name is globally unique
   bucket = "${var.project_name}-front-${var.aws_account_id}"
+
+   # Allow destroying the TP infrastructure even if the bucket contains objects
+  force_destroy = true
 }
 
 # S3 bucket for private customer documents
 resource "aws_s3_bucket" "documents" {
   # Append the AWS account ID to ensure the bucket name is globally unique
   bucket = "${var.project_name}-documents-${var.aws_account_id}"
+
+  # Allow destroying the TP infrastructure even if the bucket contains objects
+  force_destroy = true
 }
 
 # Block all public access to customer documents

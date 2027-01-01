@@ -56,3 +56,23 @@ module "alb" {
   alb_security_group_id = module.security_groups.alb_security_group_id
   app_port              = var.app_port
 }
+
+# ECS service running the backend container
+module "ecs" {
+  source = "./modules/ecs"
+
+  project_name           = var.project_name
+  aws_region             = var.aws_region
+  private_app_subnet_ids = module.network.private_app_subnet_ids
+  ecs_security_group_id  = module.security_groups.ecs_security_group_id
+  target_group_arn       = module.alb.target_group_arn
+  container_image        = "${module.ecr.repository_url}:${var.image_tag}"
+  app_port               = var.app_port
+  documents_bucket_name  = module.s3.documents_bucket_id
+  documents_bucket_arn   = module.s3.documents_bucket_arn
+  database_host          = module.rds.db_address
+  database_port          = module.rds.db_port
+  database_name          = module.rds.db_name
+  database_secret_arn    = module.rds.master_user_secret_arn
+  depends_on             = [module.alb]
+}

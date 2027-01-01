@@ -16,7 +16,7 @@ variable "project_name" {
 variable "vpc_cidr" {
   description = "CIDR block for the M-Motors VPC"
   type        = string
-  default     = "172.16.1.0/24"
+  default     = "172.16.0.0/16"
 }
 
 variable "availability_zones" {
@@ -51,4 +51,15 @@ variable "db_username" {
   description = "Master username for the PostgreSQL database"
   type        = string
   default     = "m_motors_admin"
+}
+
+# Backend container image tag deployed to ECS
+variable "image_tag" {
+  description = "Immutable ECR image tag to deploy, usually the Git commit SHA"
+  type        = string
+
+  validation {
+    condition     = var.image_tag != "latest"
+    error_message = "Use a unique immutable image tag, such as the Git commit SHA, not latest."
+  }
 }

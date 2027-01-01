@@ -8,8 +8,12 @@ variable "project_name" {
 variable "vpc_cidr" {
   description = "CIDR block for the VPC"
   type        = string
-}
 
+  validation {
+    condition     = endswith(var.vpc_cidr, "/16")
+    error_message = "The VPC CIDR block must use a /16 prefix."
+  }
+}
 # Availability Zones used to spread subnets for high availability
 variable "availability_zones" {
   description = "Availability Zones used by the network"
