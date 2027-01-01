@@ -25,3 +25,9 @@ output "s3_documents_bucket_arn" {
   description = "ARN of the documents bucket"
   value       = module.s3.documents_bucket_arn
 }
+
+# Static website endpoint of the front bucket
+output "front_website_endpoint" {
+  description = "Website endpoint of the front bucket"
+  value       = module.s3.front_website_endpoint
+}

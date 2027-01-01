@@ -20,14 +20,47 @@ resource "aws_s3_bucket_public_access_block" "documents" {
   restrict_public_buckets = true
 }
 
-# Block all public access to the frontend bucket
+# Allow public read policy for the static website bucket
 resource "aws_s3_bucket_public_access_block" "front" {
   bucket = aws_s3_bucket.front.id
 
   block_public_acls       = true
-  block_public_policy     = true
+  block_public_policy     = false
   ignore_public_acls      = true
-  restrict_public_buckets = true
+  restrict_public_buckets = false
+}
+
+# Static website hosting configuration for the frontend bucket
+resource "aws_s3_bucket_website_configuration" "front" {
+  bucket = aws_s3_bucket.front.id
+
+  index_document {
+    suffix = "index.html"
+  }
+
+  error_document {
+    key = "error.html"
+  }
+}
+
+# Public read-only policy for the static website bucket
+resource "aws_s3_bucket_policy" "front" {
+  bucket = aws_s3_bucket.front.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "PublicReadGetObject"
+        Effect    = "Allow"
+        Principal = "*"
+        Action    = "s3:GetObject"
+        Resource  = "${aws_s3_bucket.front.arn}/*"
+      }
+    ]
+  })
+
+  depends_on = [aws_s3_bucket_public_access_block.front]
 }
 
 # Enable versioning to recover previous versions of customer documents

@@ -27,3 +27,9 @@ output "documents_bucket_arn" {
   description = "ARN of the documents bucket"
   value       = aws_s3_bucket.documents.arn
 }
+
+# Static website endpoint of the front bucket
+output "front_website_endpoint" {
+  description = "Website endpoint of the front bucket"
+  value       = aws_s3_bucket_website_configuration.front.website_endpoint
+}
