@@ -31,3 +31,15 @@ output "front_website_endpoint" {
   description = "Website endpoint of the front bucket"
   value       = module.s3.front_website_endpoint
 }
+
+# DNS name of the Application Load Balancer
+output "alb_dns_name" {
+  description = "DNS name of the Application Load Balancer"
+  value       = module.alb.alb_dns_name
+}
+
+# ARN of the backend target group used by ECS
+output "alb_target_group_arn" {
+  description = "ARN of the backend target group"
+  value       = module.alb.target_group_arn
+}
