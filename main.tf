@@ -1,7 +1,7 @@
-# Retrieve the current AWS account ID
+# Retrieve the current account ID, used to make bucket names globally unique
 data "aws_caller_identity" "current" {}
 
-# S3 buckets module
+# Object storage: public bucket for the static frontend, private bucket for customer documents
 module "s3" {
   source = "./modules/s3"
 
@@ -9,7 +9,16 @@ module "s3" {
   aws_account_id = data.aws_caller_identity.current.account_id
 }
 
-# Network module
+# Content delivery distribution serving the static frontend over HTTPS
+# Files from the public bucket are cached close to visitors to load faster
+module "cloudfront" {
+  source = "./modules/cloudfront"
+
+  project_name       = var.project_name
+  origin_domain_name = module.s3.front_website_endpoint
+}
+
+# Virtual network: VPC with public subnets, private application subnets and private data subnets
 module "network" {
   source = "./modules/network"
 
@@ -19,7 +28,8 @@ module "network" {
   enable_nat_gateway = var.enable_nat_gateway
 }
 
-# Security groups for ALB, ECS and RDS
+# Firewall rules: the load balancer accepts web traffic, the backend accepts traffic
+# only from the load balancer, and the database accepts traffic only from the backend
 module "security_groups" {
   source = "./modules/security_groups"
 
@@ -28,7 +38,7 @@ module "security_groups" {
   app_port     = var.app_port
 }
 
-# RDS PostgreSQL database in private data subnets
+# Managed PostgreSQL database in the private data subnets, reachable only from the backend
 module "rds" {
   source = "./modules/rds"
 
@@ -39,14 +49,14 @@ module "rds" {
   db_username             = var.db_username
 }
 
-# ECR repository for the backend container image
+# Container registry storing the backend image built by the deployment pipeline
 module "ecr" {
   source = "./modules/ecr"
 
   project_name = var.project_name
 }
 
-# Application Load Balancer in public subnets
+# Public load balancer receiving backend traffic and forwarding it to healthy backend tasks
 module "alb" {
   source = "./modules/alb"
 
@@ -57,7 +67,8 @@ module "alb" {
   app_port              = var.app_port
 }
 
-# ECS service running the backend container
+# Container service running the backend tasks in the private application subnets,
+# behind the load balancer, with access to the documents bucket and the database
 module "ecs" {
   source = "./modules/ecs"
 

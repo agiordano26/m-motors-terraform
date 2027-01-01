@@ -62,8 +62,16 @@ output "ecs_service_name" {
   value       = module.ecs.service_name
 }
 
-# CloudFront domain name exposing the frontend
+# Public HTTPS domain name of the CloudFront distribution
+# Visitors use this address to access the static frontend stored in the S3 front bucket
 output "cloudfront_domain_name" {
-  description = "Domain name of the CloudFront distribution"
+  description = "Public HTTPS domain name used by visitors to access the static frontend"
   value       = module.cloudfront.domain_name
+}
+
+# Identifier of the CloudFront distribution
+# The deployment pipeline uses it to invalidate cached files after each frontend release
+output "cloudfront_distribution_id" {
+  description = "Distribution identifier used by the pipeline to invalidate the cache after frontend deployments"
+  value       = module.cloudfront.distribution_id
 }
